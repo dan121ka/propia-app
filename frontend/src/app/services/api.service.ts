@@ -186,12 +186,18 @@ export class ApiService {
     const p = promptText.toLowerCase();
     let resp = 'Bienvenido a PropIA. Soy su Asesor Inmobiliario de IA. ¿En qué podemos asistirle?';
     let filters: any = {};
-    if (p.includes('500') && (p.includes('perro') || p.includes('mascota'))) {
+    if (p.includes('todo') || p.includes('limpiar') || p.includes('reset')) {
+      resp = 'Se han restablecido los filtros y ahora visualiza el catálogo completo de propiedades disponibles.';
+      filters = {};
+    } else if (p.includes('500') && (p.includes('perro') || p.includes('mascota'))) {
       resp = 'Para un presupuesto de $500 con mascotas, la zona céntrica está sobrevalorada (promedio superior a $700). Le sugerimos nuestras opciones periféricas que cuentan con patio amplio y áreas verdes.';
       filters = { maxPrice: 500, features: ['patio', 'mascotas'] };
     } else if (p.includes('piscina') || p.includes('pileta')) {
       resp = 'Disponemos de la Residencia Premium Las Palmas ($1100/mes) con piscina privada temperada en zona residencial.';
       filters = { features: ['piscina'] };
+    } else if ((p.includes('departamento') || p.includes('depto')) && p.includes('centro')) {
+      resp = 'En zona céntrica contamos con el Monoambiente Céntrico Studio ($420/mes) y el Departamento Centro Skyview ($750/mes) con balcón panorámico y seguridad.';
+      filters = { type: 'departamento', zone: 'Centro' };
     }
     return { response: resp, reply: resp, filters, source: 'local_fallback' };
   }
