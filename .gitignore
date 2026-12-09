@@ -7,9 +7,20 @@
 /bazel-out
 
 # Node
-/node_modules
-npm-debug.log
-yarn-error.log
+node_modules/
+**/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment
+.env
+!.env.example
+*.env.local
+
+# Angular
+.angular/
+**/.angular/
 
 # IDEs and editors
 .idea/

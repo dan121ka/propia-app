@@ -1,0 +1,23 @@
+{
+  "name": "propia-backend",
+  "version": "1.0.0",
+  "description": "Backend API REST para PropIA - Portal Inmobiliario Inteligente",
+  "main": "app.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "seed": "node database/seed.js"
+  },
+  "keywords": ["propia", "inmobiliaria", "api", "node", "mysql", "ollama", "gemma3"],
+  "author": "PropIA Tech",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mysql2": "^3.12.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
