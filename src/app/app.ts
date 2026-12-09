@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, HostListener, OnInit, ViewChild, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Observable } from 'rxjs';
@@ -13,9 +13,16 @@ import { ApiService, Servicio, NosotrosItem, PrecioPlan, GaleriaItem, ContactoPa
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App implements OnInit {
+export class App implements OnInit, AfterViewInit {
   protected readonly title = signal('PropIA - Portal Inmobiliario Inteligente');
   private api = inject(ApiService);
+  @ViewChild('heroVideo') private heroVideo?: ElementRef<HTMLVideoElement>;
+
+  // Estado UI y navegación
+  isScrolled = signal<boolean>(false);
+  showScrollTop = signal<boolean>(false);
+  mobileMenuOpen = signal<boolean>(false);
+  activeSection = signal<string>('inicio');
 
   // Observables para datos dinámicos desde MySQL / Backend
   servicios$!: Observable<Servicio[]>;
@@ -40,6 +47,31 @@ export class App implements OnInit {
     this.cargarDatos();
   }
 
+  ngAfterViewInit(): void {
+    this.ensureHeroVideoPlayback();
+  }
+
+  @HostListener('window:scroll')
+  onWindowScroll(): void {
+    const y = window.scrollY || 0;
+    this.isScrolled.set(y > 24);
+    this.showScrollTop.set(y > 520);
+  }
+
+  ensureHeroVideoPlayback(): void {
+    const video = this.heroVideo?.nativeElement;
+    if (!video) return;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        // Ignorar bloqueo preventivo si el navegador requiere interacción
+      });
+    }
+  }
+
   cargarDatos(): void {
     this.servicios$ = this.api.getServicios();
     this.nosotros$ = this.api.getNosotros();
@@ -57,7 +89,7 @@ export class App implements OnInit {
     this.contactoError.set(null);
 
     this.api.sendContacto(this.contactoData).subscribe({
-      next: (resp) => {
+      next: () => {
         this.contactoEnviando.set(false);
         this.contactoEnviado.set(true);
         this.contactoData = {
@@ -69,17 +101,23 @@ export class App implements OnInit {
         };
         setTimeout(() => this.contactoEnviado.set(false), 6000);
       },
-      error: (err) => {
+      error: () => {
         this.contactoEnviando.set(false);
         this.contactoError.set('No se pudo enviar el mensaje. Verifique que el backend y MySQL esten activos.');
       }
     });
   }
 
+  toggleMobileMenu(): void {
+    this.mobileMenuOpen.update((v) => !v);
+  }
+
   scrollToSection(sectionId: string): void {
+    this.activeSection.set(sectionId);
+    this.mobileMenuOpen.set(false);
     const el = document.getElementById(sectionId);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
 }

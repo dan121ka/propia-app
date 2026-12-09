@@ -60,7 +60,7 @@ export interface Property {
 
         <!-- Cuadrícula de propiedades -->
         <div class="properties-grid" *ngIf="properties.length > 0; else noResults">
-          <div class="property-card" *ngFor="let prop of properties">
+          <article class="property-card" *ngFor="let prop of properties">
             <!-- Imagen con badges -->
             <div class="card-media">
               <img [src]="prop.imageUrl" [alt]="prop.title" class="prop-img" loading="lazy" />
@@ -96,12 +96,12 @@ export interface Property {
 
               <!-- Botón de acción -->
               <div class="card-footer">
-                <button class="btn-action" (click)="contactAgent(prop)">
+                <button type="button" class="btn-action" (click)="contactAgent(prop)">
                   Solicitar Información
                 </button>
               </div>
             </div>
-          </div>
+          </article>
         </div>
 
         <!-- Estado vacío si no hay coincidencias -->
@@ -232,48 +232,52 @@ export interface Property {
 
     .property-card {
       background: #ffffff;
-      border-radius: 12px;
-      border: 1px solid #cbd5e1;
-      overflow: hidden;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      overflow: clip;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
       display: flex;
       flex-direction: column;
     }
 
     .property-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 16px -2px rgba(0, 0, 0, 0.08);
+      transform: translateY(-4px);
+      box-shadow: 0 18px 34px -6px rgba(15, 23, 42, 0.12);
+      border-color: #bae6fd;
     }
 
     .card-media {
       position: relative;
-      height: 190px;
+      aspect-ratio: 16 / 10;
       background: #e2e8f0;
-      overflow: hidden;
+      overflow: clip;
     }
 
     .prop-img {
+      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.3s ease;
+      transition: transform 0.35s ease;
     }
 
     .property-card:hover .prop-img {
-      transform: scale(1.03);
+      transform: scale(1.05);
     }
 
     .badge-price {
       position: absolute;
       top: 12px;
       left: 12px;
-      background: rgba(15, 23, 42, 0.9);
+      background: rgba(11, 17, 32, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(56, 189, 248, 0.28);
       color: #38bdf8;
       font-size: 1rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 6px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 8px;
     }
 
     .badge-price small {
